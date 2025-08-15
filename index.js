@@ -11,14 +11,22 @@ const client = new Client(
 });
 client.once(Events.ClientReady, function (cliente)
 {
-    console.log(`✅ logado como ${cliente.user.tag}`);
+    const output_console =
+    `
+    ${cliente.user.tag} está em execução
+    Aperte Ctrl + C para encerrar o bot
+    `;
+    console.log(output_console);
 });
 client.on(Events.MessageCreate, async function (mensagem)
 {
-    if (mensagem.author.bot) return;
-    if (mensagem.content.trim().toLowerCase() === '!ping')
+    if (!mensagem.mentions.users.has(process.env.CLIENT_ID)) return;/// se não mencionar o bot, não faz nada
+    if (mensagem.content.trim().startsWith(`<@${process.env.CLIENT_ID}>`))/// começou a mensagem mencionando o bot
     {
-        await mensagem.reply('pong 🏓');
+        if (mensagem.content.trim().endsWith('?'))/// está fazendo uma pergunda
+        {
+            await mensagem.reply({ stickers: ['1405964449688322180'] });
+        }
     }
 });
 client.login(process.env.DISCORD_TOKEN);
